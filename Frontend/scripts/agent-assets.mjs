@@ -572,7 +572,56 @@ ${entries}
 `
 }
 
+export function verifyVercelProjectSlugs(vercelJsonPath) {
+  if (!fs.existsSync(vercelJsonPath)) return { ok: true, missing: [], stale: [] }
+
+  let config
+  try {
+    config = JSON.parse(fs.readFileSync(vercelJsonPath, 'utf8'))
+  } catch (err) {
+    console.warn(`[agent-assets] Could not parse ${vercelJsonPath}: ${err.message}`)
+    return { ok: false, missing: [], stale: [] }
+  }
+
+  const rewrites = Array.isArray(config?.rewrites) ? config.rewrites : []
+  const spaRewrite = rewrites.find(
+    (rule) => typeof rule?.source === 'string' && rule.source.includes('projects/(?:')
+  )
+  if (!spaRewrite) {
+    console.warn(
+      `[agent-assets] No SPA project-slug allowlist regex found in ${vercelJsonPath}.`
+    )
+    return { ok: false, missing: [], stale: [] }
+  }
+
+  const match = spaRewrite.source.match(/projects\/\(\?:([^)]+)\)\/\?\$/)
+  if (!match) {
+    console.warn(
+      `[agent-assets] Could not parse projects/(?:...) allowlist in ${vercelJsonPath}.`
+    )
+    return { ok: false, missing: [], stale: [] }
+  }
+
+  const configuredSlugs = match[1].split('|').filter(Boolean)
+  const dataSlugs = projectsData.map((p) => p.slug)
+  const missing = dataSlugs.filter((slug) => !configuredSlugs.includes(slug))
+  const stale = configuredSlugs.filter((slug) => !dataSlugs.includes(slug))
+
+  if (missing.length > 0 || stale.length > 0) {
+    const details = []
+    if (missing.length > 0) details.push(`missing: ${missing.join(', ')}`)
+    if (stale.length > 0) details.push(`stale: ${stale.join(', ')}`)
+    console.warn(
+      `[agent-assets] vercel.json project slug allowlist is out of sync (${details.join('; ')}). Update rewrites[].source to: projects/(?:${dataSlugs.join('|')})/?$`
+    )
+    return { ok: false, missing, stale }
+  }
+
+  return { ok: true, missing: [], stale: [] }
+}
+
 export function generatePublicAgentAssets(publicDir) {
+  verifyVercelProjectSlugs(path.join(path.dirname(publicDir), 'vercel.json'))
   writeOutput(path.join(publicDir, 'llms.txt'), buildLlmsTxt())
   writeOutput(path.join(publicDir, 'llms-full.txt'), buildLlmsFullTxt())
 

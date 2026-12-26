@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import Skills from "../Skills/Skills";
@@ -12,6 +12,31 @@ import styles from "./About.module.css";
 const DARK_THEME_LOGO = 'https://ik.imagekit.io/00zfvrear/Images/Minimalist%20Cream%20Ribbon%20F%20Logo.png?updatedAt=1792666504824&tr=w-120,h-120,c-at_max,f-auto,q-85';
 const LIGHT_THEME_LOGO = 'https://ik.imagekit.io/00zfvrear/Images/Abstract%20S-P%20Monogram%20Emblem-Photoroom.png?updatedAt=1792666504838&tr=w-120,h-120,c-at_max,f-auto,q-85';
 
+const QUICK_SPECS = [
+  {
+    label: "Primary Role",
+    value: "Full-Stack Web Developer",
+    detail: "Interactive Frontends + Resilient APIs",
+  },
+  {
+    label: "Core Stack",
+    value: "React · Node.js · Express · MongoDB",
+    detail: "Modern JavaScript (ES6+) & MERN",
+  },
+  {
+    label: "Web Standards",
+    value: "Semantic HTML5 · Responsive UI",
+    detail: "WCAG Accessibility & Clean CSS",
+  },
+  {
+    label: "Location & Status",
+    value: profileData.location.display,
+    detail: "Available for Worldwide Roles",
+  },
+];
+
+const ABOUT_TABS = ["workflow", "architecture", "mindset"];
+
 const About = () => {
   const location = useLocation();
   const isStandalonePage = location.pathname === "/about";
@@ -23,35 +48,22 @@ const About = () => {
     smoothScrollTo(targetId, { duration: 0.8, offsetY: 80 });
   };
 
-  // Quick Specifications for Web Developer Identity
-  const quickSpecs = useMemo(
-    () => [
-      {
-        label: "Primary Role",
-        value: "Full-Stack Web Developer",
-        detail: "Interactive Frontends + Resilient APIs",
-      },
-      {
-        label: "Core Stack",
-        value: "React · Node.js · Express · MongoDB",
-        detail: "Modern JavaScript (ES6+) & MERN",
-      },
-      {
-        label: "Web Standards",
-        value: "Semantic HTML5 · Responsive UI",
-        detail: "WCAG Accessibility & Clean CSS",
-      },
-      {
-        label: "Location & Status",
-        value: "Haryana, India · Remote Ready",
-        detail: "Available for Worldwide Roles",
-      },
-    ],
-    [],
-  );
+  const handleTabKeyDown = (e, currentIndex) => {
+    let nextIndex = null;
+    if (e.key === "ArrowRight") nextIndex = (currentIndex + 1) % ABOUT_TABS.length;
+    else if (e.key === "ArrowLeft") nextIndex = (currentIndex - 1 + ABOUT_TABS.length) % ABOUT_TABS.length;
+    else if (e.key === "Home") nextIndex = 0;
+    else if (e.key === "End") nextIndex = ABOUT_TABS.length - 1;
+    if (nextIndex === null) return;
+    e.preventDefault();
+    const nextTab = ABOUT_TABS[nextIndex];
+    setActiveTab(nextTab);
+    document.getElementById(`tab-${nextTab}`)?.focus();
+  };
 
   // Dynamic heading tag
   const HeadingTag = isStandalonePage ? "h1" : "h2";
+  const SubHeadingTag = isStandalonePage ? "h2" : "h3";
 
   return (
     <>
@@ -67,7 +79,7 @@ const About = () => {
               name="keywords"
               content="Pardeep Shyoran, Web Developer, Full Stack Developer, Frontend Developer, React, Node.js, MongoDB, JavaScript"
             />
-            <link rel="canonical" href="https://pardeep-shyoran.me/about" />
+            <link rel="canonical" href={`${profileData.siteUrl}/about`} />
             <link rel="alternate" type="text/markdown" href="/about.md" title="Markdown version" />
           </Helmet>
           <StructuredData
@@ -131,14 +143,14 @@ const About = () => {
                   />
                 </div>
                 <div className={styles.nameMeta}>
-                  <h3 className={styles.devName}>Pardeep Shyoran</h3>
-                  <span className={styles.devRole}>Full-Stack Web Developer</span>
+                  <SubHeadingTag className={styles.devName}>{profileData.name}</SubHeadingTag>
+                  <span className={styles.devRole}>{profileData.role}</span>
                 </div>
               </div>
 
               <div className={styles.statusBadge} title="Currently seeking web development roles and collaborations">
                 <span className={styles.pulseDot} aria-hidden="true" />
-                <span className={styles.statusText}>Open to Opportunities</span>
+                <span>Open to Opportunities</span>
               </div>
             </div>
 
@@ -154,7 +166,7 @@ const About = () => {
 
             {/* Quick Specs Matrix */}
             <dl className={styles.specsGrid}>
-              {quickSpecs.map((spec) => (
+              {QUICK_SPECS.map((spec) => (
                 <div key={spec.label} className={styles.specItem}>
                   <dt className={styles.specLabel}>{spec.label}</dt>
                   <dd className={styles.specValue}>{spec.value}</dd>
@@ -179,12 +191,14 @@ const About = () => {
                   type="button"
                   role="tab"
                   id="tab-workflow"
+                  tabIndex={activeTab === "workflow" ? 0 : -1}
                   aria-selected={activeTab === "workflow"}
                   aria-controls="panel-workflow"
                   className={`${styles.tabBtn} ${activeTab === "workflow" ? styles.activeTab : ""}`}
                   onClick={() => setActiveTab("workflow")}
+                  onKeyDown={(e) => handleTabKeyDown(e, 0)}
                 >
-                  <svg className={styles.tabIcon} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg className={styles.tabIcon} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                     <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                   </svg>
                   <span>workflow.js</span>
@@ -193,12 +207,14 @@ const About = () => {
                   type="button"
                   role="tab"
                   id="tab-architecture"
+                  tabIndex={activeTab === "architecture" ? 0 : -1}
                   aria-selected={activeTab === "architecture"}
                   aria-controls="panel-architecture"
                   className={`${styles.tabBtn} ${activeTab === "architecture" ? styles.activeTab : ""}`}
                   onClick={() => setActiveTab("architecture")}
+                  onKeyDown={(e) => handleTabKeyDown(e, 1)}
                 >
-                  <svg className={styles.tabIcon} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg className={styles.tabIcon} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                     <polygon points="12 2 2 7 12 12 22 7 12 2" />
                     <polyline points="2 17 12 22 22 17" />
                     <polyline points="2 12 12 17 22 12" />
@@ -209,12 +225,14 @@ const About = () => {
                   type="button"
                   role="tab"
                   id="tab-mindset"
+                  tabIndex={activeTab === "mindset" ? 0 : -1}
                   aria-selected={activeTab === "mindset"}
                   aria-controls="panel-mindset"
                   className={`${styles.tabBtn} ${activeTab === "mindset" ? styles.activeTab : ""}`}
                   onClick={() => setActiveTab("mindset")}
+                  onKeyDown={(e) => handleTabKeyDown(e, 2)}
                 >
-                  <svg className={styles.tabIcon} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg className={styles.tabIcon} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                     <circle cx="12" cy="12" r="10" />
                     <circle cx="12" cy="12" r="6" />
                     <circle cx="12" cy="12" r="2" />
@@ -374,7 +392,7 @@ const About = () => {
               className={styles.bridgeBtn}
             >
               <span>Explore Web Projects</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                 <line x1="7" y1="17" x2="17" y2="7" />
                 <polyline points="7 7 17 7 17 17" />
               </svg>
@@ -389,7 +407,7 @@ const About = () => {
               className={styles.bridgeBtnSecondary}
             >
               <span>Get in Touch</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                 <polyline points="22,6 12,13 2,6" />
               </svg>

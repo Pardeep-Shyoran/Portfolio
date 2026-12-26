@@ -53,6 +53,8 @@ const App = () => {
         ignoreMobileResize: true,
       });
       window.__PORTFOLIO_SMOOTHER__ = smoother;
+    }).catch((err) => {
+      console.warn("GSAP ScrollSmoother failed to load:", err);
     });
 
     return () => {
@@ -62,6 +64,9 @@ const App = () => {
       }
       if (window.__PORTFOLIO_SMOOTHER__ === smoother) {
         delete window.__PORTFOLIO_SMOOTHER__;
+      }
+      if (window.__PORTFOLIO_SCROLL_TRIGGER__) {
+        delete window.__PORTFOLIO_SCROLL_TRIGGER__;
       }
     };
   }, []);

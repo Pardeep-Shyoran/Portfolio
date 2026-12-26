@@ -57,6 +57,8 @@
 .platformIcon {
   width: 18px;
   height: 18px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .titleLine {
@@ -77,7 +79,7 @@
 
 .statusBadge {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -128,6 +130,8 @@
 .syncIcon {
   width: 11px;
   height: 11px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .spinning {
@@ -162,6 +166,8 @@
 .linkIcon {
   width: 10px;
   height: 10px;
+  display: block;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -194,11 +200,13 @@
 .metricIcon {
   width: 14px;
   height: 14px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .metricLabel {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -211,11 +219,6 @@
   font-weight: 700;
   color: var(--color-text);
   line-height: 1.1;
-}
-
-.metricHint {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
 }
 
 /* ==========================================================================
@@ -249,11 +252,6 @@
   color: var(--color-text);
 }
 
-.calendarHint {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-}
-
 .calendarWrapper {
   width: 100%;
   max-width: 100%;
@@ -263,12 +261,8 @@
   -webkit-overflow-scrolling: touch;
 }
 
-.mobileTip {
-  display: none;
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  text-align: center;
-  margin: 0;
+.calendarPlaceholder {
+  min-height: 132px;
 }
 
 /* ==========================================================================
@@ -290,9 +284,12 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.75rem;
   }
+}
 
-  .mobileTip {
-    display: block;
+@media (max-width: 640px) {
+  .syncBtn,
+  .profileLink {
+    min-height: 44px;
   }
 }
 

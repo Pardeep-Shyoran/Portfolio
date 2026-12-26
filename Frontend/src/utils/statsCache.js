@@ -1,5 +1,10 @@
 const DEFAULT_TTL = 15 * 60 * 1000; // 15 minutes in milliseconds
 
+const getStorage = () => {
+  if (typeof localStorage === 'undefined') return null;
+  return localStorage;
+};
+
 export const statsCache = {
   /**
    * Set cache entry in localStorage
@@ -7,12 +12,14 @@ export const statsCache = {
    * @param {any} data 
    */
   set(key, data) {
+    const storage = getStorage();
+    if (!storage) return;
     try {
       const entry = {
         timestamp: Date.now(),
         data,
       };
-      localStorage.setItem(`portfolio_stats_${key}`, JSON.stringify(entry));
+      storage.setItem(`portfolio_stats_${key}`, JSON.stringify(entry));
     } catch (e) {
       console.warn('Failed to save to localStorage:', e);
     }
@@ -25,12 +32,18 @@ export const statsCache = {
    * @returns {any|null}
    */
   get(key, ttl = DEFAULT_TTL) {
+    const storage = getStorage();
+    if (!storage) return null;
+    const storageKey = `portfolio_stats_${key}`;
     try {
-      const raw = localStorage.getItem(`portfolio_stats_${key}`);
+      const raw = storage.getItem(storageKey);
       if (!raw) return null;
 
       const entry = JSON.parse(raw);
-      if (!entry || typeof entry.timestamp !== 'number') return null;
+      if (!entry || typeof entry.timestamp !== 'number') {
+        storage.removeItem(storageKey);
+        return null;
+      }
 
       const age = Date.now() - entry.timestamp;
       if (age > ttl) {
@@ -39,7 +52,12 @@ export const statsCache = {
 
       return entry.data;
     } catch (e) {
-      console.warn('Failed to read from localStorage:', e);
+      console.warn('Failed to read from localStorage; clearing corrupt entry:', e);
+      try {
+        storage.removeItem(storageKey);
+      } catch {
+        // ignore cleanup failure
+      }
       return null;
     }
   },
@@ -51,14 +69,22 @@ export const statsCache = {
    * @returns {any|null}
    */
   getRaw(key) {
+    const storage = getStorage();
+    if (!storage) return null;
+    const storageKey = `portfolio_stats_${key}`;
     try {
-      const raw = localStorage.getItem(`portfolio_stats_${key}`);
+      const raw = storage.getItem(storageKey);
       if (!raw) return null;
 
       const entry = JSON.parse(raw);
       return entry ? entry.data : null;
     } catch (e) {
-      console.warn('Failed to read raw localStorage cache:', e);
+      console.warn('Failed to read raw localStorage cache; clearing corrupt entry:', e);
+      try {
+        storage.removeItem(storageKey);
+      } catch {
+        // ignore cleanup failure
+      }
       return null;
     }
   },
@@ -78,8 +104,10 @@ export const statsCache = {
    * @param {string} key 
    */
   clear(key) {
+    const storage = getStorage();
+    if (!storage) return;
     try {
-      localStorage.removeItem(`portfolio_stats_${key}`);
+      storage.removeItem(`portfolio_stats_${key}`);
     } catch (e) {
       console.warn('Failed to clear localStorage key:', e);
     }

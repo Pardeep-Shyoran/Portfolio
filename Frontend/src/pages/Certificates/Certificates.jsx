@@ -9,6 +9,8 @@ import styles from "./Certificates.module.css";
 const VerifiedIcon = () => (
   <svg
     className={styles.verifiedIcon}
+    width="1em"
+    height="1em"
     viewBox="0 0 24 24"
     fill="currentColor"
     aria-hidden="true"
@@ -21,6 +23,8 @@ const VerifiedIcon = () => (
 const ExternalLinkIcon = () => (
   <svg
     className={styles.linkIcon}
+    width="1em"
+    height="1em"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -54,7 +58,7 @@ const Certificates = () => {
               name="keywords"
               content="Certificates, Pardeep Shyoran, MERN Stack, Full Stack, Credentials"
             />
-            <link rel="canonical" href="https://pardeep-shyoran.me/certificates" />
+            <link rel="canonical" href={`${profileData.siteUrl}/certificates`} />
             <link rel="alternate" type="text/markdown" href="/certificates.md" title="Markdown version" />
           </Helmet>
           <StructuredData

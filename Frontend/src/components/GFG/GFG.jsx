@@ -1,17 +1,18 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { statsCache } from '../../utils/statsCache';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
+import profileData from '../../data/profile';
 import styles from './GFG.module.css';
 
 const SiGeeksforgeeks = ({ className }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg className={className} width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <polyline points="16 18 22 12 16 6" />
     <polyline points="8 6 2 12 8 18" />
   </svg>
 );
 
 const FaCalendarCheck = ({ className }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg className={className} width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
     <line x1="16" x2="16" y1="2" y2="6" />
     <line x1="8" x2="8" y1="2" y2="6" />
@@ -21,7 +22,7 @@ const FaCalendarCheck = ({ className }) => (
 );
 
 const FaArrowUpRightFromSquare = ({ className }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg className={className} width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <path d="M15 3h6v6" />
     <path d="M10 14 21 3" />
     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -29,54 +30,66 @@ const FaArrowUpRightFromSquare = ({ className }) => (
 );
 
 const FaArrowRotateRight = ({ className }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg className={className} width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
     <path d="M21 3v5h-5" />
   </svg>
 );
 
-const GFG_USERNAME = 'pardeepsheqqo4';
-const GFG_PROFILE_URL = `https://www.geeksforgeeks.org/profile/${GFG_USERNAME}/?tab=activity`;
+const GFG_USERNAME = profileData.profiles?.gfg?.username || 'pardeepsheqqo4';
+const GFG_PROFILE_URL = profileData.profiles?.gfg?.url || `https://www.geeksforgeeks.org/profile/${GFG_USERNAME}/?tab=activity`;
 const GFG_STATS_API = `/api/gfg/${GFG_USERNAME}`;
 const GFG_SUMMARY_API = `/api/gfg-summary/${GFG_USERNAME}`;
+const GFG_SNAPSHOT = profileData.statsSnapshot?.gfg || {};
 
 // Real verified stats for pardeepsheqqo4
 const VERIFIED_GFG_STATS = {
-  totalSolved: 204,
-  easy: 83,
-  medium: 99,
-  basicSchool: 22,
-  activeDays: 165,
+  totalSolved: GFG_SNAPSHOT.totalSolved ?? 204,
+  easy: GFG_SNAPSHOT.easy ?? 83,
+  medium: GFG_SNAPSHOT.medium ?? 99,
+  basicSchool: GFG_SNAPSHOT.basicSchool ?? 22,
+  activeDays: GFG_SNAPSHOT.activeDays ?? 165,
 };
+
+const FETCH_TIMEOUT_MS = 8000;
 
 const GFG = () => {
   const [cardRef, isNearViewport] = useIntersectionObserver({ rootMargin: '400px' });
   const [data, setData] = useState(() => statsCache.getRaw('gfg') || VERIFIED_GFG_STATS);
   const [loading, setLoading] = useState(false);
-  const [isLive, setIsLive] = useState(true);
+  const [isLive, setIsLive] = useState(false);
+  const abortRef = useRef(null);
 
   const fetchData = useCallback(async (force = false) => {
-    try {
-      if (!force) {
-        const cached = statsCache.get('gfg');
-        if (cached) {
-          setData(cached);
-          setIsLive(true);
-          return;
-        }
+    if (!force) {
+      const cached = statsCache.get('gfg');
+      if (cached) {
+        setData(cached);
+        setIsLive(true);
+        return;
       }
+    }
 
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
+    try {
       setLoading(true);
       const [statsRes, summaryRes] = await Promise.allSettled([
-        fetch(GFG_STATS_API),
-        fetch(GFG_SUMMARY_API),
+        fetch(GFG_STATS_API, { signal: controller.signal }),
+        fetch(GFG_SUMMARY_API, { signal: controller.signal }),
       ]);
+
+      if (controller.signal.aborted) return;
 
       let totalSolved = VERIFIED_GFG_STATS.totalSolved;
       let easy = VERIFIED_GFG_STATS.easy;
       let medium = VERIFIED_GFG_STATS.medium;
       let basicSchool = VERIFIED_GFG_STATS.basicSchool;
       let activeDays = VERIFIED_GFG_STATS.activeDays;
+      let anyLive = false;
 
       if (statsRes.status === 'fulfilled' && statsRes.value.ok) {
         const statsJson = await statsRes.value.json();
@@ -87,6 +100,7 @@ const GFG = () => {
           const basic = statsJson.data.byDifficulty?.basic ?? 0;
           const school = statsJson.data.byDifficulty?.school ?? 0;
           basicSchool = basic + school;
+          anyLive = true;
         }
       }
 
@@ -94,32 +108,47 @@ const GFG = () => {
         const summaryJson = await summaryRes.value.json();
         if (summaryJson?.data?.totalActiveDays) {
           activeDays = summaryJson.data.totalActiveDays;
+          anyLive = true;
         }
       }
 
-      const normalized = {
-        totalSolved,
-        easy,
-        medium,
-        basicSchool,
-        activeDays,
-      };
+      if (controller.signal.aborted) return;
 
-      setData(normalized);
-      statsCache.set('gfg', normalized);
-      setIsLive(true);
-    } catch {
+      if (anyLive) {
+        const normalized = {
+          totalSolved,
+          easy,
+          medium,
+          basicSchool,
+          activeDays,
+        };
+        setData(normalized);
+        statsCache.set('gfg', normalized);
+        setIsLive(true);
+      } else {
+        const cached = statsCache.getRaw('gfg');
+        setData(cached || VERIFIED_GFG_STATS);
+        setIsLive(false);
+      }
+    } catch (err) {
+      if (err?.name === 'AbortError' && abortRef.current !== controller) return;
       const cached = statsCache.getRaw('gfg');
       setData(cached || VERIFIED_GFG_STATS);
       setIsLive(false);
     } finally {
-      setLoading(false);
+      clearTimeout(timeoutId);
+      if (abortRef.current === controller) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
-    if (!isNearViewport) return;
+    if (!isNearViewport) return undefined;
     fetchData();
+    return () => {
+      abortRef.current?.abort();
+    };
   }, [fetchData, isNearViewport]);
 
   const {
@@ -151,6 +180,7 @@ const GFG = () => {
 
         <div className={styles.headerActions}>
           <button
+            type="button"
             onClick={() => fetchData(true)}
             className={styles.syncBtn}
             title="Sync Live Data"
@@ -197,11 +227,8 @@ const GFG = () => {
         {/* Compound Segmented Progress Bar */}
         <div
           className={styles.segmentedTrack}
-          role="progressbar"
-          aria-label="GeeksforGeeks solved problems by difficulty"
-          aria-valuenow={totalSolved}
-          aria-valuemin={0}
-          aria-valuemax={Math.max(1, totalSolved)}
+          role="img"
+          aria-label={`GeeksforGeeks solved breakdown: ${easy} Easy, ${medium} Medium, ${basicSchool} Basic & School (${totalSolved} total)`}
         >
           <div
             className={`${styles.segment} ${styles.segmentEasy}`}

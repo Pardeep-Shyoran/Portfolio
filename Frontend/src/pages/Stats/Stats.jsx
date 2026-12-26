@@ -25,6 +25,20 @@ const Stats = () => {
 
   const HeadingTag = isStandalonePage ? "h1" : "h2";
 
+  const handleTabKeyDown = (e, currentIndex) => {
+    const count = PLATFORM_TABS.length;
+    let nextIndex = null;
+    if (e.key === "ArrowRight") nextIndex = (currentIndex + 1) % count;
+    else if (e.key === "ArrowLeft") nextIndex = (currentIndex - 1 + count) % count;
+    else if (e.key === "Home") nextIndex = 0;
+    else if (e.key === "End") nextIndex = count - 1;
+    if (nextIndex === null) return;
+    e.preventDefault();
+    const nextTab = PLATFORM_TABS[nextIndex];
+    setActivePlatform(nextTab.id);
+    document.getElementById(`stats-tab-${nextTab.id}`)?.focus();
+  };
+
   return (
     <>
       {isStandalonePage && (
@@ -39,7 +53,7 @@ const Stats = () => {
               name="keywords"
               content="Pardeep Shyoran stats, LeetCode, GitHub, GeeksforGeeks, coding metrics, problem solving"
             />
-            <link rel="canonical" href="https://pardeep-shyoran.me/stats" />
+            <link rel="canonical" href={`${profileData.siteUrl}/stats`} />
             <link rel="alternate" type="text/markdown" href="/stats.md" title="Markdown version" />
           </Helmet>
           <StructuredData
@@ -60,7 +74,7 @@ const Stats = () => {
 
       <section
         id="stats"
-        className={styles.statsSection}
+        className={`${styles.statsSection} ${isStandalonePage ? styles.standalonePage : ""}`}
         aria-label="Developer Statistics and Coding Activity"
       >
         <header className={styles.header}>
@@ -72,7 +86,7 @@ const Stats = () => {
 
           {/* Platform Filter Bar */}
           <div className={styles.filterBar} role="tablist" aria-label="Platform Filters">
-            {PLATFORM_TABS.map((tab) => (
+            {PLATFORM_TABS.map((tab, idx) => (
               <button
                 key={tab.id}
                 type="button"
@@ -80,8 +94,10 @@ const Stats = () => {
                 role="tab"
                 aria-selected={activePlatform === tab.id}
                 aria-controls="stats-tabpanel"
+                tabIndex={activePlatform === tab.id ? 0 : -1}
                 className={`${styles.filterBtn} ${activePlatform === tab.id ? styles.filterBtnActive : ""}`}
                 onClick={() => setActivePlatform(tab.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
               >
                 {tab.label}
               </button>
@@ -93,8 +109,8 @@ const Stats = () => {
         <dl className={styles.summaryBar} aria-label="Coding summary metrics">
           {SUMMARY_METRICS.map((metric) => (
             <div className={styles.summaryCard} key={metric.label}>
-              <dd className={styles.summaryValue}>{metric.value}</dd>
               <dt className={styles.summaryLabel}>{metric.label}</dt>
+              <dd className={styles.summaryValue}>{metric.value}</dd>
               <dd className={styles.summaryHint}>{metric.hint}</dd>
             </div>
           ))}

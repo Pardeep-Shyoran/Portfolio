@@ -146,7 +146,6 @@ export default defineConfig({
           (dep) =>
             !dep.includes('vendor-calendar') &&
             !dep.includes('vendor-gsap') &&
-            !dep.includes('vendor-icons') &&
             !dep.includes('vendor-react')
         ),
     },
@@ -156,9 +155,6 @@ export default defineConfig({
           if (!id.includes('node_modules')) return undefined
           if (id.includes('react-github-calendar') || id.includes('react-activity-calendar') || id.includes('date-fns') || id.includes('@floating-ui')) {
             return 'vendor-calendar'
-          }
-          if (id.includes('react-icons')) {
-            return 'vendor-icons'
           }
           if (id.includes('gsap')) {
             return 'vendor-gsap'

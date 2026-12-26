@@ -4,7 +4,7 @@
 
 .statsSection {
   position: relative;
-  width: min(100% - 3rem, 76rem);
+  width: min(100% - 3rem, var(--content-max-width));
   margin: 0 auto;
   padding: 4.5rem 0 3.75rem 0;
   display: flex;
@@ -13,11 +13,19 @@
   scroll-margin-top: 6.5rem;
 }
 
+.standalonePage {
+  padding-top: calc(var(--header-height) + 2.5rem);
+}
+
 @media (max-width: 640px) {
   .statsSection {
-    width: min(100% - 2rem, 76rem);
+    width: min(100% - 2rem, var(--content-max-width));
     padding: 3.5rem 0 2.75rem 0;
     gap: 1.75rem;
+  }
+
+  .standalonePage {
+    padding-top: calc(var(--header-height) + 2.5rem);
   }
 }
 
@@ -93,6 +101,7 @@
   }
 
   .filterBtn {
+    min-height: 44px;
     padding: 0.4rem 0.75rem;
     font-size: 0.8rem;
   }
@@ -172,6 +181,7 @@
 }
 
 .summaryValue {
+  order: 1;
   font-family: var(--font-stat);
   font-size: clamp(1.5rem, 4.5vw, 1.95rem);
   font-weight: 700;
@@ -187,6 +197,7 @@
 }
 
 .summaryLabel {
+  order: 2;
   font-family: var(--font-heading);
   font-size: 0.85rem;
   font-weight: 600;
@@ -194,8 +205,9 @@
 }
 
 .summaryHint {
+  order: 3;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
 
@@ -286,23 +298,4 @@
 
 .codolioLink:hover {
   text-decoration: underline;
-}
-
-/* Placeholder */
-.placeholder {
-  min-height: 380px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-surface);
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-lg);
-}
-
-.placeholderText {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  color: var(--color-text-muted);
-  opacity: 0.6;
 }

@@ -92,7 +92,7 @@
 }
 
 .card:hover {
-  border-color: var(--color-border-subtle);
+  border-color: var(--color-border-hover);
   box-shadow: var(--shadow-md);
 }
 
@@ -141,6 +141,8 @@
 .verifiedIcon {
   width: 13px;
   height: 13px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .yearBadge {
@@ -237,6 +239,8 @@
 .linkIcon {
   width: 14px;
   height: 14px;
+  display: block;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -247,6 +251,10 @@
   .certificatesSection {
     padding: 4rem 0 2.5rem 0;
     gap: 2rem;
+  }
+
+  .standaloneSection {
+    padding-top: calc(var(--header-height) + 2rem);
   }
 
   .grid {
@@ -262,5 +270,11 @@
   .verifyBtn {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
   }
 }

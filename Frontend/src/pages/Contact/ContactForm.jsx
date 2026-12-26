@@ -1,6 +1,6 @@
 import { useState, useId, useEffect, useRef, useCallback } from 'react'
-import PropTypes from 'prop-types'
 import { CONTACT_FILL_EVENT, CONTACT_RESULT_EVENT } from '../../agent/webmcp'
+import profileData from '../../data/profile'
 import styles from './ContactForm.module.css'
 
 const validate = (vals) => {
@@ -46,13 +46,14 @@ const ContactForm = ({ initialInquiryType = 'freelance' }) => {
   const [copiedFallback, setCopiedFallback] = useState(false)
   const formRef = useRef(null)
   const submittingRef = useRef(false)
+  const inquiryDirtyRef = useRef(false)
 
   // Update inquiry type if parent tabs change and form is still untouched
   useEffect(() => {
-    if (Object.keys(touched).length === 0) {
+    if (!inquiryDirtyRef.current && Object.keys(touched).length === 0 && !values.subject.trim()) {
       setValues((prev) => ({ ...prev, inquiryType: initialInquiryType }))
     }
-  }, [initialInquiryType, touched])
+  }, [initialInquiryType, touched, values.subject])
 
   const getMailtoUrl = useCallback(
     (draft) => {
@@ -64,7 +65,7 @@ const ContactForm = ({ initialInquiryType = 'freelance' }) => {
         data.name?.trim() || 'Visitor'
       }\nEmail: ${data.email?.trim() || 'Not specified'}\nType: ${data.inquiryType}`
 
-      return `mailto:pardeepshyoran@outlook.com?subject=${encodeURIComponent(
+      return `mailto:${profileData.contact.email}?subject=${encodeURIComponent(
         subjectLine
       )}&body=${encodeURIComponent(bodyText)}`
     },
@@ -94,12 +95,13 @@ const ContactForm = ({ initialInquiryType = 'freelance' }) => {
       }
 
       if (vals.website) {
+        const msg = 'Unable to send your message right now. Please try again or use direct email below.'
         setStatus('error')
-        setServerMessage('Spam protection triggered. Please submit via direct email if this was in error.')
+        setServerMessage(msg)
         return {
           ok: false,
           status: 'rejected',
-          error: 'Spam protection triggered.',
+          error: msg,
           mailtoUrl: getMailtoUrl(vals),
         }
       }
@@ -263,6 +265,7 @@ const ContactForm = ({ initialInquiryType = 'freelance' }) => {
   }, [initialInquiryType, submitFormValues])
 
   const handleInquiryChange = (type) => {
+    inquiryDirtyRef.current = true
     setValues((prev) => ({ ...prev, inquiryType: type }))
   }
 
@@ -316,8 +319,8 @@ ${data.message}`
       await navigator.clipboard.writeText(draftText)
       setCopiedFallback(true)
       setTimeout(() => setCopiedFallback(false), 3000)
-    } catch (err) {
-      console.error('Failed to copy to clipboard', err)
+    } catch {
+      // Clipboard API may be unavailable or denied in restricted contexts
     }
   }
 
@@ -333,6 +336,8 @@ ${data.message}`
           <div className={styles.statusIconWrapSuccess}>
             <svg
               className={styles.statusIcon}
+              width="1em"
+              height="1em"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -340,6 +345,7 @@ ${data.message}`
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
+              focusable="false"
             >
               <polyline points="20 6 9 17 4 12" />
             </svg>
@@ -399,6 +405,8 @@ ${data.message}`
                 <div className={styles.errorHeader}>
                   <svg
                     className={styles.errorIcon}
+                    width="1em"
+                    height="1em"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -406,6 +414,7 @@ ${data.message}`
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
+                    focusable="false"
                   >
                     <circle cx="12" cy="12" r="10" />
                     <line x1="12" y1="8" x2="12" y2="12" />
@@ -420,16 +429,17 @@ ${data.message}`
                   <a
                     href={getMailtoUrl()}
                     className={styles.btnFallbackMail}
-                    target="_blank"
-                    rel="noopener noreferrer"
                   >
                     <svg
                       className={styles.btnIcon}
+                      width="1em"
+                      height="1em"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
                       aria-hidden="true"
+                      focusable="false"
                     >
                       <rect width="20" height="16" x="2" y="4" rx="2" />
                       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
@@ -503,6 +513,7 @@ ${data.message}`
                   autoComplete="name"
                   required
                   minLength={2}
+                  maxLength={100}
                   value={values.name}
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -526,11 +537,14 @@ ${data.message}`
                   >
                     <svg
                       className={styles.inlineErrorIcon}
+                      width="1em"
+                      height="1em"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
                       aria-hidden="true"
+                      focusable="false"
                     >
                       <circle cx="12" cy="12" r="10" />
                       <line x1="12" y1="8" x2="12" y2="12" />
@@ -575,11 +589,14 @@ ${data.message}`
                   >
                     <svg
                       className={styles.inlineErrorIcon}
+                      width="1em"
+                      height="1em"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
                       aria-hidden="true"
+                      focusable="false"
                     >
                       <circle cx="12" cy="12" r="10" />
                       <line x1="12" y1="8" x2="12" y2="12" />
@@ -600,6 +617,7 @@ ${data.message}`
                 id={`${formId}-subject`}
                 name="subject"
                 type="text"
+                maxLength={200}
                 value={values.subject}
                 onChange={handleChange}
                 placeholder="e.g. Senior Frontend Engineer role or Next.js MVP build"
@@ -625,6 +643,7 @@ ${data.message}`
                 rows={5}
                 required
                 minLength={10}
+                maxLength={5000}
                 value={values.message}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -648,11 +667,14 @@ ${data.message}`
                 >
                   <svg
                     className={styles.inlineErrorIcon}
+                    width="1em"
+                    height="1em"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
                     aria-hidden="true"
+                    focusable="false"
                   >
                     <circle cx="12" cy="12" r="10" />
                     <line x1="12" y1="8" x2="12" y2="12" />
@@ -684,6 +706,8 @@ ${data.message}`
                     <span>Send Message</span>
                     <svg
                       className={styles.submitArrow}
+                      width="1em"
+                      height="1em"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -691,6 +715,7 @@ ${data.message}`
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
+                      focusable="false"
                     >
                       <line x1="5" y1="12" x2="19" y2="12" />
                       <polyline points="12 5 19 12 12 19" />
@@ -718,10 +743,6 @@ ${data.message}`
       )}
     </div>
   )
-}
-
-ContactForm.propTypes = {
-  initialInquiryType: PropTypes.string
 }
 
 export default ContactForm

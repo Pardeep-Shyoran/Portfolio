@@ -24,6 +24,20 @@ export const refreshScrollTriggers = () => {
 const getActiveSmoother = () =>
   typeof window !== 'undefined' ? window.__PORTFOLIO_SMOOTHER__ || null : null
 
+let pendingScrollTimer = null
+
+const scheduleComplete = (onComplete, delayMs) => {
+  if (pendingScrollTimer) {
+    clearTimeout(pendingScrollTimer)
+    pendingScrollTimer = null
+  }
+  if (!onComplete) return
+  pendingScrollTimer = setTimeout(() => {
+    pendingScrollTimer = null
+    onComplete()
+  }, delayMs)
+}
+
 /**
  * Unified smooth scroll utility that harmonizes GSAP's ScrollSmoother (when active on desktop)
  * and native smooth/instant scrolling without forcing GSAP into the critical initial bundle.
@@ -35,8 +49,13 @@ export const smoothScrollTo = (target, options = {}) => {
   const smoother = getActiveSmoother()
   const header = document.querySelector('header')
   const headerHeight = header ? header.offsetHeight : 68
-  const defaultOffset = headerHeight + 20
+  const defaultOffset = headerHeight + 24
   const offsetY = typeof options.offsetY === 'number' ? options.offsetY : defaultOffset
+
+  if (pendingScrollTimer) {
+    clearTimeout(pendingScrollTimer)
+    pendingScrollTimer = null
+  }
 
   // 1. Scroll to Top (0 or 'top' or 'home')
   if (target === 0 || target === 'top' || target === 'home') {
@@ -52,14 +71,10 @@ export const smoothScrollTo = (target, options = {}) => {
 
     if (smoother) {
       smoother.scrollTo(0, true)
-      if (options.onComplete) {
-        setTimeout(options.onComplete, 600)
-      }
+      scheduleComplete(options.onComplete, 600)
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
-      if (options.onComplete) {
-        setTimeout(options.onComplete, 500)
-      }
+      scheduleComplete(options.onComplete, 500)
     }
     return
   }
@@ -88,14 +103,10 @@ export const smoothScrollTo = (target, options = {}) => {
 
   if (smoother) {
     smoother.scrollTo(element, true, `top ${offsetY}px`)
-    if (options.onComplete) {
-      setTimeout(options.onComplete, 700)
-    }
+    scheduleComplete(options.onComplete, 700)
   } else {
     const targetTop = Math.max(0, element.getBoundingClientRect().top + window.scrollY - offsetY)
     window.scrollTo({ top: targetTop, left: 0, behavior: 'smooth' })
-    if (options.onComplete) {
-      setTimeout(options.onComplete, 600)
-    }
+    scheduleComplete(options.onComplete, 600)
   }
 }

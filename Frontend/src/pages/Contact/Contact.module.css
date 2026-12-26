@@ -16,7 +16,7 @@
 @media (max-width: 640px) {
   .contactSection {
     width: min(100% - 2rem, 80rem);
-    padding: 4rem 0 3rem 0;
+    padding: calc(var(--header-height) + 2rem) 0 3rem 0;
     gap: 1.75rem;
   }
 }
@@ -96,7 +96,7 @@
     flex: 1 1 auto;
     padding: 0.45rem 0.9rem;
     font-size: 0.825rem;
-    min-height: 38px;
+    min-height: 44px;
   }
 }
 
@@ -347,6 +347,8 @@
 .channelIcon {
   width: 22px;
   height: 22px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .channelContent {
@@ -425,9 +427,17 @@
   outline-offset: 2px;
 }
 
+@media (max-width: 640px) {
+  .copyBtn {
+    min-height: 44px;
+  }
+}
+
 .btnSmallIcon {
   width: 14px;
   height: 14px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .sendMailLink {
@@ -559,6 +569,8 @@
 .socialIcon {
   width: 20px;
   height: 20px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .socialDetails {
@@ -586,6 +598,7 @@
 .extIcon {
   width: 14px;
   height: 14px;
+  display: block;
   color: var(--color-text-muted);
   flex-shrink: 0;
   transition: transform var(--transition-fast), color var(--transition-fast);
@@ -605,7 +618,6 @@
     animation: none;
   }
 
-  .submitBtn,
   .socialCardLink,
   .channelItem,
   .copyBtn,

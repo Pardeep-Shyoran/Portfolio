@@ -102,7 +102,7 @@ const NavBar = ({ onNavigate, isMobile = false }) => {
               onClick={(e) => handleClick(e, item)}
               aria-current={active ? 'page' : undefined}
             >
-              <span className={styles.linkText}>{item.label}</span>
+              <span>{item.label}</span>
               {active && <span className={styles.activeIndicator} aria-hidden="true" />}
             </a>
           </li>

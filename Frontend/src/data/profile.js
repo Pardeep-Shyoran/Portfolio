@@ -65,6 +65,7 @@ const profileData = {
     },
   },
   statsSnapshot: {
+    asOf: "2026-11",
     summary: [
       { label: "DSA Solved", value: "400+", hint: "LeetCode & GFG" },
       { label: "Repositories", value: "41", hint: "GitHub" },

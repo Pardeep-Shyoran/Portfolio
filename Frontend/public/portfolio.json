@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-26T14:51:17.051Z",
+  "generatedAt": "2026-12-26T15:05:48.918Z",
   "siteUrl": "https://pardeep-shyoran.me",
   "person": {
     "name": "Pardeep Shyoran",
@@ -744,6 +744,7 @@
     }
   ],
   "codingStats": {
+    "asOf": "2026-11",
     "summary": [
       {
         "label": "DSA Solved",

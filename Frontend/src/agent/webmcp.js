@@ -336,13 +336,20 @@ function buildToolDefinitions({ navigate, getPathname }) {
           if (statsCache.getRaw('leetcode')) sources.leetcode = 'stale-cache'
         }
         if (!gfg) {
-          gfg = statsCache.getRaw('gfg') || profileData.statsSnapshot.gfg
-          if (statsCache.getRaw('gfg')) sources.gfg = 'stale-cache'
+          const staleGfg = statsCache.getRaw('gfg')
+          gfg = staleGfg || profileData.statsSnapshot.gfg
+          if (staleGfg) sources.gfg = 'stale-cache'
         }
+
+        const gfgNote =
+          sources.gfg === 'live' || sources.gfg === 'cache'
+            ? undefined
+            : 'GFG proxy endpoint (/api/gfg/*) was unavailable; returned fallback snapshot or stale cache.'
 
         return formatTextResult({
           fetchedAt: new Date().toISOString(),
           sources,
+          ...(gfgNote ? { note: gfgNote } : {}),
           summary: profileData.statsSnapshot.summary,
           github,
           leetcode,

@@ -418,7 +418,15 @@
 .tabIcon {
   width: 13px;
   height: 13px;
+  display: block;
   flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .tabBtn {
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+  }
 }
 
 .consoleBody {
@@ -713,4 +721,18 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulseDot {
+    animation: none;
+  }
+
+  .bentoCard,
+  .specItem,
+  .tabBtn,
+  .stepRow,
+  .ctaBridge {
+    transition: none;
+  }
 }

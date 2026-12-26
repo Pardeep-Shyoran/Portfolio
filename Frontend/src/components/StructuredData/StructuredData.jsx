@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types'
 import { Helmet } from 'react-helmet'
 
 /**
@@ -12,10 +11,6 @@ const StructuredData = ({ data }) => {
       <script type="application/ld+json">{JSON.stringify(data)}</script>
     </Helmet>
   )
-}
-
-StructuredData.propTypes = {
-  data: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
 }
 
 export default StructuredData

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet'
 import ContactForm from './ContactForm'
@@ -9,6 +9,8 @@ import styles from './Contact.module.css'
 const MailIcon = () => (
   <svg
     className={styles.channelIcon}
+    width="1em"
+    height="1em"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -16,6 +18,7 @@ const MailIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
+    focusable="false"
   >
     <rect width="20" height="16" x="2" y="4" rx="2" />
     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
@@ -25,6 +28,8 @@ const MailIcon = () => (
 const PhoneIcon = () => (
   <svg
     className={styles.channelIcon}
+    width="1em"
+    height="1em"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -32,6 +37,7 @@ const PhoneIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
+    focusable="false"
   >
     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
   </svg>
@@ -40,6 +46,8 @@ const PhoneIcon = () => (
 const CopyIcon = () => (
   <svg
     className={styles.btnSmallIcon}
+    width="1em"
+    height="1em"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -47,6 +55,7 @@ const CopyIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
+    focusable="false"
   >
     <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
     <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
@@ -56,6 +65,8 @@ const CopyIcon = () => (
 const CheckIcon = () => (
   <svg
     className={styles.btnSmallIcon}
+    width="1em"
+    height="1em"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -63,6 +74,7 @@ const CheckIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
+    focusable="false"
   >
     <polyline points="20 6 9 17 4 12" />
   </svg>
@@ -71,6 +83,8 @@ const CheckIcon = () => (
 const ExternalLinkIcon = () => (
   <svg
     className={styles.extIcon}
+    width="1em"
+    height="1em"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -78,6 +92,7 @@ const ExternalLinkIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
+    focusable="false"
   >
     <path d="M7 17 17 7" />
     <path d="M7 7h10v10" />
@@ -85,19 +100,19 @@ const ExternalLinkIcon = () => (
 )
 
 const LinkedInIcon = () => (
-  <svg className={styles.socialIcon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg className={styles.socialIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28M7.86 18.5v-8.37H5.07v8.37h2.79z" />
   </svg>
 )
 
 const GitHubIcon = () => (
-  <svg className={styles.socialIcon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg className={styles.socialIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
     <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
   </svg>
 )
 
 const XIcon = () => (
-  <svg className={styles.socialIcon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg className={styles.socialIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
   </svg>
 )
@@ -105,6 +120,8 @@ const XIcon = () => (
 const CodolioIcon = () => (
   <svg
     className={styles.socialIcon}
+    width="1em"
+    height="1em"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -112,22 +129,70 @@ const CodolioIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
+    focusable="false"
   >
     <polyline points="16 18 22 12 16 6" />
     <polyline points="8 6 2 12 8 18" />
   </svg>
 )
 
+const SOCIAL_LINKS = [
+  {
+    name: 'LinkedIn',
+    url: profileData.profiles.linkedin.url,
+    label: 'Connect & InMail',
+    icon: <LinkedInIcon />
+  },
+  {
+    name: 'GitHub',
+    url: profileData.profiles.github.url,
+    label: 'Code & Repositories',
+    icon: <GitHubIcon />
+  },
+  {
+    name: 'X (Twitter)',
+    url: profileData.profiles.x.url,
+    label: 'Async Tech Updates',
+    icon: <XIcon />
+  },
+  {
+    name: 'Codolio',
+    url: profileData.profiles.codolio.url,
+    label: 'Problem Solving Profile',
+    icon: <CodolioIcon />
+  }
+]
+
+const CONTACT_TABS = [
+  { id: 'all', label: 'All Inquiries' },
+  { id: 'employment', label: 'Full-Time Roles' },
+  { id: 'freelance', label: 'Freelance & Sprints' }
+]
+
 const Contact = () => {
   const location = useLocation()
   const isStandalonePage = location.pathname === '/contact'
   const HeadingTag = isStandalonePage ? 'h1' : 'h2'
+  const SubHeadingTag = isStandalonePage ? 'h2' : 'h3'
 
   const [activeTab, setActiveTab] = useState('all') // 'all' | 'employment' | 'freelance'
   const [copiedEmail, setCopiedEmail] = useState(false)
 
+  const handleTabKeyDown = (e, currentIndex) => {
+    let nextIndex = null
+    if (e.key === 'ArrowRight') nextIndex = (currentIndex + 1) % CONTACT_TABS.length
+    else if (e.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + CONTACT_TABS.length) % CONTACT_TABS.length
+    else if (e.key === 'Home') nextIndex = 0
+    else if (e.key === 'End') nextIndex = CONTACT_TABS.length - 1
+    if (nextIndex === null) return
+    e.preventDefault()
+    const nextTab = CONTACT_TABS[nextIndex].id
+    setActiveTab(nextTab)
+    document.getElementById(`contact-tab-${nextTab}`)?.focus()
+  }
+
   const handleCopyEmail = async () => {
-    const email = 'pardeepshyoran@outlook.com'
+    const email = profileData.contact.email
     try {
       if (navigator?.clipboard?.writeText) {
         await navigator.clipboard.writeText(email)
@@ -143,40 +208,10 @@ const Contact = () => {
       }
       setCopiedEmail(true)
       setTimeout(() => setCopiedEmail(false), 2500)
-    } catch (err) {
-      console.error('Failed to copy email', err)
+    } catch {
+      // Clipboard API may be unavailable or denied in restricted contexts
     }
   }
-
-  const socialLinks = useMemo(
-    () => [
-      {
-        name: 'LinkedIn',
-        url: 'https://www.linkedin.com/in/pardeepshyoran/',
-        label: 'Connect & InMail',
-        icon: <LinkedInIcon />
-      },
-      {
-        name: 'GitHub',
-        url: 'https://github.com/Pardeep-Shyoran',
-        label: 'Code & Repositories',
-        icon: <GitHubIcon />
-      },
-      {
-        name: 'X (Twitter)',
-        url: 'https://x.com/PardeepShyoran',
-        label: 'Async Tech Updates',
-        icon: <XIcon />
-      },
-      {
-        name: 'Codolio',
-        url: 'https://codolio.com/profile/Pardeep_Shyoran',
-        label: 'Problem Solving Profile',
-        icon: <CodolioIcon />
-      }
-    ],
-    []
-  )
 
   const opportunityMessaging = {
     all: {
@@ -213,7 +248,7 @@ const Contact = () => {
               name="keywords"
               content="Contact Pardeep Shyoran, Hire Full Stack Developer, Freelance React Engineer, Web Development Collaboration"
             />
-            <link rel="canonical" href="https://pardeep-shyoran.me/contact" />
+            <link rel="canonical" href={`${profileData.siteUrl}/contact`} />
             <link rel="alternate" type="text/markdown" href="/contact.md" title="Markdown version" />
           </Helmet>
           <StructuredData
@@ -254,22 +289,20 @@ const Contact = () => {
             role="tablist"
             aria-label="Opportunity category switcher"
           >
-            {[
-              { id: 'all', label: 'All Inquiries' },
-              { id: 'employment', label: 'Full-Time Roles' },
-              { id: 'freelance', label: 'Freelance & Sprints' }
-            ].map((tab) => (
+            {CONTACT_TABS.map((tab, index) => (
               <button
                 key={tab.id}
                 id={`contact-tab-${tab.id}`}
                 role="tab"
                 type="button"
+                tabIndex={activeTab === tab.id ? 0 : -1}
                 aria-selected={activeTab === tab.id}
                 aria-controls="contact-opportunity-banner"
                 className={`${styles.tabBtn} ${
                   activeTab === tab.id ? styles.tabBtnActive : ''
                 }`}
                 onClick={() => setActiveTab(tab.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, index)}
               >
                 {tab.label}
               </button>
@@ -289,7 +322,7 @@ const Contact = () => {
             <span>{opportunityMessaging[activeTab].tag}</span>
           </div>
           <div className={styles.opportunityText}>
-            <h3 className={styles.opportunityTitle}>{opportunityMessaging[activeTab].title}</h3>
+            <SubHeadingTag className={styles.opportunityTitle}>{opportunityMessaging[activeTab].title}</SubHeadingTag>
             <p className={styles.opportunityDesc}>{opportunityMessaging[activeTab].description}</p>
           </div>
         </div>
@@ -301,7 +334,7 @@ const Contact = () => {
             {/* Primary Direct Contact Card */}
             <article className={styles.card}>
               <div className={styles.cardHeader}>
-                <h3 className={styles.cardHeading}>Direct Communication</h3>
+                <SubHeadingTag className={styles.cardHeading}>Direct Communication</SubHeadingTag>
                 <span className={styles.cardTag}>Fastest Response</span>
               </div>
 
@@ -314,10 +347,10 @@ const Contact = () => {
                   <div className={styles.channelContent}>
                     <span className={styles.channelLabel}>Email Address</span>
                     <a
-                      href="mailto:pardeepshyoran@outlook.com"
+                      href={`mailto:${profileData.contact.email}`}
                       className={styles.channelLink}
                     >
-                      pardeepshyoran@outlook.com
+                      {profileData.contact.email}
                     </a>
                     <div className={styles.channelActionRow}>
                       <button
@@ -334,7 +367,7 @@ const Contact = () => {
                         <span>{copiedEmail ? 'Copied!' : 'Copy Email'}</span>
                       </button>
                       <a
-                        href="mailto:pardeepshyoran@outlook.com"
+                        href={`mailto:${profileData.contact.email}`}
                         className={styles.sendMailLink}
                       >
                         Send Email →
@@ -350,11 +383,11 @@ const Contact = () => {
                   </div>
                   <div className={styles.channelContent}>
                     <span className={styles.channelLabel}>Phone / WhatsApp</span>
-                    <a href="tel:+919729775889" className={styles.channelLink}>
-                      +91 97297 75889
+                    <a href={profileData.contact.phoneHref} className={styles.channelLink}>
+                      {profileData.contact.phone}
                     </a>
                     <span className={styles.channelDetail}>
-                      IST (UTC+5:30) • Open for scheduled calls
+                      {profileData.location.timezone} • Open for scheduled calls
                     </span>
                   </div>
                 </div>
@@ -364,11 +397,11 @@ const Contact = () => {
               <dl className={styles.metaBox}>
                 <div className={styles.metaRow}>
                   <dt className={styles.metaLabel}>Location:</dt>
-                  <dd className={styles.metaValue}>Chandigarh, India (Remote-friendly)</dd>
+                  <dd className={styles.metaValue}>{profileData.location.display}</dd>
                 </div>
                 <div className={styles.metaRow}>
                   <dt className={styles.metaLabel}>Response time:</dt>
-                  <dd className={styles.metaValue}>Under 24 hours</dd>
+                  <dd className={styles.metaValue}>{profileData.availability.responseTime}</dd>
                 </div>
                 <div className={styles.metaRow}>
                   <dt className={styles.metaLabel}>Working style:</dt>
@@ -380,11 +413,11 @@ const Contact = () => {
             {/* Verified Professional Profiles Card */}
             <article className={styles.card}>
               <div className={styles.cardHeader}>
-                <h3 className={styles.cardHeading}>Verified Profiles</h3>
+                <SubHeadingTag className={styles.cardHeading}>Verified Profiles</SubHeadingTag>
                 <span className={styles.cardTag}>Professional Links</span>
               </div>
               <ul className={styles.socialGrid} role="list">
-                {socialLinks.map((item) => (
+                {SOCIAL_LINKS.map((item) => (
                   <li key={item.name} className={styles.socialListItem}>
                     <a
                       href={item.url}
@@ -411,7 +444,7 @@ const Contact = () => {
             <article className={`${styles.card} ${styles.formCard}`}>
               <div className={styles.cardHeader}>
                 <div>
-                  <h3 className={styles.cardHeading}>Send a Message</h3>
+                  <SubHeadingTag className={styles.cardHeading}>Send a Message</SubHeadingTag>
                   <p className={styles.cardSub}>
                     Direct transmission to Pardeep. Required fields are marked with *
                   </p>

@@ -56,7 +56,7 @@
   margin-left: 0.2rem;
 }
 
-[data-theme="light"] .requiredMark {
+:global([data-theme="light"]) .requiredMark {
   color: var(--color-error);
 }
 
@@ -206,10 +206,12 @@
   opacity: 0.7;
 }
 
-.inputError,
-.inputError:focus {
-  border-color: var(--color-error) !important;
-  outline-color: var(--color-error) !important;
+.input.inputError,
+.input.inputError:focus,
+.textarea.inputError,
+.textarea.inputError:focus {
+  border-color: var(--color-error);
+  outline-color: var(--color-error);
   box-shadow: 0 0 0 1px var(--color-error);
 }
 
@@ -227,6 +229,7 @@
 .inlineErrorIcon {
   width: 14px;
   height: 14px;
+  display: block;
   flex-shrink: 0;
 }
 
@@ -305,6 +308,8 @@
 .submitArrow {
   width: 18px;
   height: 18px;
+  display: block;
+  flex-shrink: 0;
   transition: transform var(--transition-fast);
 }
 
@@ -315,7 +320,7 @@
 .spinner {
   width: 18px;
   height: 18px;
-  border: 2px solid rgba(0, 0, 0, 0.2);
+  border: 2px solid color-mix(in srgb, var(--color-accent-contrast) 25%, transparent);
   border-top-color: currentColor;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -355,7 +360,7 @@
   place-items: center;
 }
 
-[data-theme="light"] .statusIconWrapSuccess {
+:global([data-theme="light"]) .statusIconWrapSuccess {
   color: var(--color-accent);
   background: var(--color-accent-subtle);
 }
@@ -363,6 +368,8 @@
 .statusIcon {
   width: 28px;
   height: 28px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .statusHeading {
@@ -460,7 +467,7 @@
   border-radius: var(--radius-md);
 }
 
-[data-theme="light"] .statusCardError {
+:global([data-theme="light"]) .statusCardError {
   background: rgba(220, 38, 38, 0.06);
 }
 
@@ -473,6 +480,7 @@
 .errorIcon {
   width: 22px;
   height: 22px;
+  display: block;
   color: var(--color-error);
   flex-shrink: 0;
   margin-top: 2px;
@@ -546,6 +554,8 @@
 .btnIcon {
   width: 15px;
   height: 15px;
+  display: block;
+  flex-shrink: 0;
 }
 
 @keyframes fadeIn {
@@ -556,5 +566,24 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .statusCardSuccess {
+    animation: none;
+  }
+
+  .submitBtn,
+  .submitArrow,
+  .inquiryOption,
+  .inquiryRadioDot,
+  .input,
+  .textarea,
+  .btnSecondary,
+  .btnFallbackMail,
+  .btnFallbackCopy {
+    transition: none;
   }
 }

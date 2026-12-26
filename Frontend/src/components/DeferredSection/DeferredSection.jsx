@@ -1,5 +1,4 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
-import PropTypes from 'prop-types'
 import { MOUNT_SECTION_EVENT } from '../../utils/sectionMount'
 
 /**
@@ -60,14 +59,6 @@ const DeferredSection = ({
       {render()}
     </Suspense>
   )
-}
-
-DeferredSection.propTypes = {
-  id: PropTypes.string.isRequired,
-  matchIds: PropTypes.arrayOf(PropTypes.string),
-  minHeight: PropTypes.string,
-  rootMargin: PropTypes.string,
-  render: PropTypes.func.isRequired,
 }
 
 export default DeferredSection

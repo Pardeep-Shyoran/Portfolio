@@ -31,7 +31,6 @@ const Logo = () => {
             width="36"
             height="36"
             className={`${styles.logoImg} ${styles.darkThemeLogo}`}
-            loading="eager"
             decoding="async"
           />
           {/* Dark emblem displayed on Light Theme background */}
@@ -41,7 +40,7 @@ const Logo = () => {
             width="36"
             height="36"
             className={`${styles.logoImg} ${styles.lightThemeLogo}`}
-            loading="eager"
+            loading="lazy"
             decoding="async"
           />
         </span>

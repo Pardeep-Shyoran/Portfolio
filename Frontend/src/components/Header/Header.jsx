@@ -5,6 +5,7 @@ import Logo from '../Logo/Logo'
 import NavBar from '../NavBar/NavBar'
 import BgToggle from '../BgToggle/BgToggle'
 import Button from '../Button/Button'
+import profileData from '../../data/profile'
 import { smoothScrollTo } from '../../utils/scrollHelper'
 
 const Header = () => {
@@ -19,17 +20,21 @@ const Header = () => {
   // Track scroll position for header visual density and floating pill state
   useEffect(() => {
     let rafId = 0
-    const handleScroll = () => {
+    const updateScrolled = () => {
+      rafId = 0
       const scrollY = window.scrollY || document.documentElement.scrollTop || 0
       setIsScrolled(scrollY > 20)
     }
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateScrolled)
+      }
+    }
     window.addEventListener('scroll', handleScroll, { passive: true })
-    document.addEventListener('scroll', handleScroll, { passive: true })
-    rafId = requestAnimationFrame(handleScroll)
+    rafId = requestAnimationFrame(updateScrolled)
     return () => {
       cancelAnimationFrame(rafId)
       window.removeEventListener('scroll', handleScroll)
-      document.removeEventListener('scroll', handleScroll)
     }
   }, [])
 
@@ -82,12 +87,12 @@ const Header = () => {
       const active = document.activeElement
 
       if (e.shiftKey) {
-        if (active === first) {
+        if (active === first || !menuRef.current.contains(active)) {
           e.preventDefault()
           last.focus()
         }
       } else {
-        if (active === last) {
+        if (active === last || !menuRef.current.contains(active)) {
           e.preventDefault()
           first.focus()
         }
@@ -232,7 +237,7 @@ const Header = () => {
           <div className={styles.drawerFooter}>
             <div className={styles.socialRow}>
               <a
-                href="https://github.com/Pardeep-Shyoran"
+                href={profileData.profiles.github.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.drawerSocialLink}
@@ -242,7 +247,7 @@ const Header = () => {
               </a>
               <span className={styles.socialDot} aria-hidden="true">•</span>
               <a
-                href="https://www.linkedin.com/in/pardeepshyoran/"
+                href={profileData.profiles.linkedin.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.drawerSocialLink}
@@ -252,7 +257,7 @@ const Header = () => {
               </a>
               <span className={styles.socialDot} aria-hidden="true">•</span>
               <a
-                href="https://codolio.com/profile/Pardeep_Shyoran"
+                href={profileData.profiles.codolio.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.drawerSocialLink}

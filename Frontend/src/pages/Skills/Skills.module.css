@@ -109,6 +109,12 @@
   transition: all var(--transition-fast);
 }
 
+@media (max-width: 640px) {
+  .filterBtn {
+    min-height: 44px;
+  }
+}
+
 .filterBtn:hover {
   color: var(--color-text);
   background: var(--color-surface-hover);
@@ -208,6 +214,8 @@
 .categoryIconWrap svg {
   width: 16px;
   height: 16px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .categoryTitle {
@@ -288,6 +296,8 @@
 .skillIconWrap svg {
   width: 18px;
   height: 18px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .skillName {

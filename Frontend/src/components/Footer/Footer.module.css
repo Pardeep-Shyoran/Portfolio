@@ -12,7 +12,7 @@
 }
 
 .container {
-  width: min(100% - 3rem, 80rem);
+  width: min(100% - 3rem, var(--content-max-width));
   margin: 0 auto;
   padding-top: clamp(3rem, 5vw, 4.5rem);
   padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
@@ -22,7 +22,7 @@
 
 @media (max-width: 640px) {
   .container {
-    width: min(100% - 2rem, 80rem);
+    width: min(100% - 2rem, var(--content-max-width));
   }
 }
 
@@ -115,10 +115,10 @@
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
-.copyBtnSuccess {
-  background-color: var(--color-accent-subtle) !important;
-  border-color: var(--color-accent) !important;
-  color: var(--color-accent) !important;
+.copyBtn.copyBtnSuccess {
+  background-color: var(--color-accent-subtle);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .copyIconWrap {
@@ -137,6 +137,7 @@
 .btnIcon {
   width: 17px;
   height: 17px;
+  display: block;
   flex-shrink: 0;
 }
 
@@ -263,6 +264,7 @@
 .socialIcon {
   width: 17px;
   height: 17px;
+  display: block;
   flex-shrink: 0;
 }
 
@@ -273,6 +275,8 @@
 .extIcon {
   width: 13px;
   height: 13px;
+  display: block;
+  flex-shrink: 0;
   color: var(--color-text-muted);
   opacity: 0.6;
   transition: transform var(--transition-fast), color var(--transition-fast);
@@ -296,7 +300,25 @@
 
 .techNote {
   font-family: var(--font-mono);
-  opacity: 0.75;
+}
+
+.techLink {
+  display: inline-block;
+  font-size: inherit;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  padding: 0.35rem 0.15rem;
+  transition: color var(--transition-fast);
+}
+
+.techLink:hover {
+  color: var(--color-accent);
+}
+
+.techLink:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
 }
 
 .backToTop {
@@ -330,6 +352,8 @@
 .arrowIcon {
   width: 14px;
   height: 14px;
+  display: block;
+  flex-shrink: 0;
   transition: transform var(--transition-fast);
 }
 

@@ -17,6 +17,13 @@
   flex-shrink: 0;
 }
 
+/* Expand hit target vertically to 44px while preserving 32px pill visual */
+.toggle::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
 .toggle:hover {
   border-color: var(--color-text-muted);
 }

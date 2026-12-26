@@ -6,6 +6,8 @@ import styles from './PageNotFound.module.css';
 const HomeIcon = () => (
   <svg
     className={styles.buttonIcon}
+    width="1em"
+    height="1em"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -13,6 +15,7 @@ const HomeIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
+    focusable="false"
   >
     <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
     <polyline points="9 22 9 12 15 12 15 22" />
@@ -22,6 +25,8 @@ const HomeIcon = () => (
 const FolderIcon = () => (
   <svg
     className={styles.buttonIcon}
+    width="1em"
+    height="1em"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -29,6 +34,7 @@ const FolderIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
+    focusable="false"
   >
     <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
   </svg>
@@ -66,7 +72,6 @@ const PageNotFound = () => {
               to="/"
               variant="primary"
               size="lg"
-              className={styles.primaryBtn}
             >
               <HomeIcon />
               <span>Back to Home</span>
@@ -76,7 +81,6 @@ const PageNotFound = () => {
               to="/projects"
               variant="secondary"
               size="lg"
-              className={styles.secondaryBtn}
             >
               <FolderIcon />
               <span>View Projects</span>

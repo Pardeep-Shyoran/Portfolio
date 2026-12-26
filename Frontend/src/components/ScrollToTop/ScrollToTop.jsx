@@ -19,7 +19,7 @@ const ScrollToTop = () => {
     }
 
     // If page reloads with a hash on root (e.g. #about), remove it to prevent auto-jumping
-    if (pathname === '/' && window.location.hash) {
+    if (window.location.pathname === '/' && window.location.hash) {
       window.history.replaceState(null, '', window.location.pathname);
     }
 
@@ -33,18 +33,6 @@ const ScrollToTop = () => {
     };
 
     resetTop();
-
-    const handleBeforeUnload = () => {
-      if (window.scrollY !== 0 || window.scrollX !== 0) {
-        window.scrollTo(0, 0);
-      }
-    };
-
-    window.addEventListener('beforeunload', handleBeforeUnload);
-
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-    };
   }, []);
 
   // Reset scroll position on route changes

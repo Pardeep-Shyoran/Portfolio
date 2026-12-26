@@ -1,62 +1,63 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import styles from './Footer.module.css'
 import Button from '../Button/Button'
+import profileData from '../../data/profile'
 import { smoothScrollTo } from '../../utils/scrollHelper'
 
 const MailIcon = () => (
-  <svg className={styles.btnIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg className={styles.btnIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <rect width="20" height="16" x="2" y="4" rx="2" />
     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
   </svg>
 )
 
 const CopyIcon = () => (
-  <svg className={styles.btnIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg className={styles.btnIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
     <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
   </svg>
 )
 
 const CheckIcon = () => (
-  <svg className={styles.btnIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg className={styles.btnIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <polyline points="20 6 9 17 4 12" />
   </svg>
 )
 
 const ArrowUpIcon = () => (
-  <svg className={styles.arrowIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg className={styles.arrowIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <path d="m18 15-6-6-6 6" />
   </svg>
 )
 
 const ExternalIcon = () => (
-  <svg className={styles.extIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg className={styles.extIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <path d="M7 17 17 7" />
     <path d="M7 7h10v10" />
   </svg>
 )
 
 const GitHubIcon = () => (
-  <svg className={styles.socialIcon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg className={styles.socialIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
     <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
   </svg>
 )
 
 const LinkedInIcon = () => (
-  <svg className={styles.socialIcon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg className={styles.socialIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28M7.86 18.5v-8.37H5.07v8.37h2.79z" />
   </svg>
 )
 
 const XIcon = () => (
-  <svg className={styles.socialIcon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg className={styles.socialIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
   </svg>
 )
 
 const CodolioIcon = () => (
-  <svg className={styles.socialIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg className={styles.socialIcon} width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <polyline points="16 18 22 12 16 6" />
     <polyline points="8 6 2 12 8 18" />
   </svg>
@@ -64,11 +65,20 @@ const CodolioIcon = () => (
 
 const Footer = () => {
   const [copied, setCopied] = useState(false)
+  const copyTimerRef = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
 
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current)
+      }
+    }
+  }, [])
+
   const handleCopyEmail = async () => {
-    const email = 'pardeepshyoran@outlook.com'
+    const email = profileData.contact.email
     let success = false
 
     try {
@@ -99,7 +109,10 @@ const Footer = () => {
     }
 
     setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current)
+    }
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2000)
   }
 
   const handleScrollToTop = () => {
@@ -142,14 +155,14 @@ const Footer = () => {
 
           <div className={styles.actionRow}>
             <Button
-              href="mailto:pardeepshyoran@outlook.com?subject=Let's%20Connect%20-%20Portfolio%20Inquiry"
+              href={`mailto:${profileData.contact.email}?subject=Let's%20Connect%20-%20Portfolio%20Inquiry`}
               variant="primary"
               size="md"
               className={styles.emailCta}
               target="_self"
             >
               <MailIcon />
-              <span>pardeepshyoran@outlook.com</span>
+              <span>{profileData.contact.email}</span>
             </Button>
 
             <Button
@@ -185,7 +198,7 @@ const Footer = () => {
           </div>
 
           {/* Quick Navigation */}
-          <div className={styles.navCol}>
+          <div>
             <h3 className={styles.colTitle}>Navigation</h3>
             <ul className={styles.navList} role="list">
               <li>
@@ -222,12 +235,12 @@ const Footer = () => {
           </div>
 
           {/* Connect & Verified Profiles */}
-          <div className={styles.connectCol}>
+          <div>
             <h3 className={styles.colTitle}>Connect</h3>
             <ul className={styles.socialList} role="list">
               <li>
                 <a
-                  href="https://github.com/Pardeep-Shyoran"
+                  href={profileData.profiles.github.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialItem}
@@ -240,7 +253,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="https://www.linkedin.com/in/pardeepshyoran/"
+                  href={profileData.profiles.linkedin.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialItem}
@@ -253,7 +266,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="https://codolio.com/profile/Pardeep_Shyoran"
+                  href={profileData.profiles.codolio.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialItem}
@@ -266,7 +279,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="https://x.com/PardeepShyoran"
+                  href={profileData.profiles.x.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialItem}
@@ -290,15 +303,15 @@ const Footer = () => {
           <div className={styles.techNote}>
             <span>Designed &amp; engineered with precision.</span>
             {' · '}
-            <a href="/llms.txt" className={styles.navLink} style={{ display: 'inline', fontSize: 'inherit' }}>
+            <a href="/llms.txt" className={styles.techLink}>
               llms.txt
             </a>
             {' · '}
-            <a href="/portfolio.json" className={styles.navLink} style={{ display: 'inline', fontSize: 'inherit' }}>
+            <a href="/portfolio.json" className={styles.techLink}>
               portfolio.json
             </a>
             {' · '}
-            <a href="/.well-known/ai-catalog.json" className={styles.navLink} style={{ display: 'inline', fontSize: 'inherit' }}>
+            <a href="/.well-known/ai-catalog.json" className={styles.techLink}>
               ai-catalog.json
             </a>
           </div>
