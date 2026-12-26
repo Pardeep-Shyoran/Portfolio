@@ -5,7 +5,7 @@
 - **Featured**: No
 - **Tech Stack**: React, Node.js, Express, MongoDB, face-api.js, WebRTC
 - **Case Study URL**: https://pardeep-shyoran.me/projects/moodswinger
-- **Live Demo**: https://moodswinger.vercel.app
+- **Live Demo**: https://moodswinger.vercel.app/
 - **Source Code**: https://github.com/Pardeep-Shyoran/Moody-Player
 
 ## Overview

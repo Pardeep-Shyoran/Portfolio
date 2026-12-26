@@ -49,7 +49,7 @@ Lite-Insta is a modern social media application that allows users to publish pho
 - **Technologies**: React, Node.js, Express, MongoDB, face-api.js, WebRTC
 - **Case Study**: https://pardeep-shyoran.me/projects/moodswinger
 - **Markdown**: https://pardeep-shyoran.me/projects/moodswinger.md
-- **Live Demo**: https://moodswinger.vercel.app
+- **Live Demo**: https://moodswinger.vercel.app/
 - **Repository**: https://github.com/Pardeep-Shyoran/Moody-Player
 
 MoodSwinger is an experimental web application that pairs computer vision with audio streaming. By analyzing facial landmarks via webcam in the browser, the application classifies emotional states—such as happy, neutral, or angry—and automatically queues corresponding playlists.

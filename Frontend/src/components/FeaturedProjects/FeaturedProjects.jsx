@@ -12,22 +12,28 @@ const FeaturedProjects = () => {
   }, []);
 
   return (
-    <section id="featuredProjects" className={styles.section}>
+    <section
+      id="featuredProjects"
+      className={styles.section}
+      aria-labelledby="featured-projects-heading"
+    >
       <div className={styles.header}>
         <span className={styles.kicker}>SELECTED WORK</span>
-        <h2 className={styles.title}>Projects built with purpose.</h2>
+        <h2 id="featured-projects-heading" className={styles.title}>
+          Projects built with purpose.
+        </h2>
         <p className={styles.subtitle}>
           A selection of web applications, interfaces, and engineering projects.
         </p>
       </div>
 
-      <div className={styles.grid}>
+      <ul className={styles.grid}>
         {featuredProjects.map((project) => (
-          <div key={project.id} className={styles.cardItem}>
+          <li key={project.id} className={styles.cardItem}>
             <ProjectCard project={project} />
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <div className={styles.actionRow}>
         <Button

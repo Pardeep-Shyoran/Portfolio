@@ -12,16 +12,20 @@ const ProjectCaseStudy = lazy(() => import('../pages/ProjectCaseStudy/ProjectCas
 const PageNotFound = lazy(() => import('../pages/PageNotFound/PageNotFound'))
 
 const PageLoader = () => (
-  <div style={{
-    minHeight: '80vh',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    background: 'var(--background-color)',
-    color: 'var(--text-color)',
-    letterSpacing: '1px',
-    opacity: 0.6
-  }}>
+  <div
+    role="status"
+    aria-live="polite"
+    style={{
+      minHeight: '80vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      background: 'var(--background-color)',
+      color: 'var(--text-color)',
+      letterSpacing: '1px',
+      opacity: 0.6
+    }}
+  >
     <div>LOADING...</div>
   </div>
 )

@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect, useRef } from "react";
+import React, { useMemo, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import ProjectCard from "../../components/ProjectCard/ProjectCard.jsx";
 import StructuredData from "../../components/StructuredData/StructuredData.jsx";
@@ -10,13 +10,13 @@ import { Helmet } from "react-helmet";
 import gsap from "gsap";
 // Inline SVGs replace react-icons to eliminate the vendor-icons chunk from the critical path
 const FaFolderOpen = ({ className }) => (
-  <svg className={className} viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
+  <svg className={className} width="1em" height="1em" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" focusable="false">
     <path d="M572.694 292.093L500.27 416.248A63.997 63.997 0 0 1 444.989 448H45.025c-18.26 0-31.023-18.5-24.634-35.572l72.424-192C99.44 203.231 116.027 192 134.482 192H544c18.654 0 31.3 19.071 28.694 100.093zM64 224L0 448V64c0-35.346 28.654-64 64-64h220.284c14.142 0 27.714 5.629 37.713 15.627l37.37 37.372A64.028 64.028 0 0 0 405.08 68H512c35.346 0 64 28.654 64 64v32H144c-27.042 0-51.049 16.714-60.496 42.023z"/>
   </svg>
 );
 
 const FaRedo = ({ className }) => (
-  <svg className={className} viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+  <svg className={className} width="1em" height="1em" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false">
     <path d="M500.33 0h-47.41a12 12 0 0 0-12 12.57l4 72A247.16 247.16 0 0 0 256 8C119.34 8 7.9 119.53 8 256.19 8.1 393.07 119.1 504 256 504a247.1 247.1 0 0 0 166.18-63.91 12 12 0 0 0 .48-17.43l-34-34a12 12 0 0 0-16.38-.55A176 176 0 1 1 402.1 157.8l-101.53-4.87a12 12 0 0 0-12.57 12v47.41a12 12 0 0 0 12 12h200.33a12 12 0 0 0 12-12V12a12 12 0 0 0-12-12z"/>
   </svg>
 );
@@ -35,21 +35,10 @@ const ProjectsPage = () => {
   const matchedOption = FILTER_OPTIONS.find(
     (opt) => opt.value.toLowerCase() === rawTag.toLowerCase()
   );
-  const activeTagFromUrl = rawTag
-    ? matchedOption
-      ? matchedOption.value
-      : rawTag
-    : "All";
-  const [selectedFilter, setSelectedFilter] = useState(activeTagFromUrl);
+  const selectedFilter = matchedOption ? matchedOption.value : "All";
   const containerRef = useRef(null);
 
-  // Keep filter state synchronized when URL query parameters change (e.g. via WebMCP navigation)
-  useEffect(() => {
-    setSelectedFilter(activeTagFromUrl);
-  }, [activeTagFromUrl]);
-
   const handleSelectFilter = (value) => {
-    setSelectedFilter(value);
     if (value === "All") {
       setSearchParams({}, { replace: true });
     } else {
@@ -57,26 +46,16 @@ const ProjectsPage = () => {
     }
   };
 
-  const filterOptions = useMemo(() => {
-    if (
-      selectedFilter === "All" ||
-      FILTER_OPTIONS.some((opt) => opt.value.toLowerCase() === selectedFilter.toLowerCase())
-    ) {
-      return FILTER_OPTIONS;
-    }
-    return [...FILTER_OPTIONS, { label: selectedFilter, value: selectedFilter }];
-  }, [selectedFilter]);
-
   // Compute live counts per technology filter
   const filterCounts = useMemo(() => {
     const counts = { All: projectsData.length };
-    filterOptions.slice(1).forEach(({ value }) => {
+    FILTER_OPTIONS.slice(1).forEach(({ value }) => {
       counts[value] = projectsData.filter((p) =>
         p.tags?.some((t) => t.toLowerCase().includes(value.toLowerCase()))
       ).length;
     });
     return counts;
-  }, [filterOptions]);
+  }, []);
 
   // Filter projects by selected technology
   const visibleProjects = useMemo(() => {
@@ -88,7 +67,10 @@ const ProjectsPage = () => {
 
   // Scroll to top on page mount
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
   }, []);
 
   // Subtle staggered entrance animation on filter change
@@ -128,7 +110,7 @@ const ProjectsPage = () => {
           name="keywords"
           content="Pardeep Shyoran, Web Development, Full-Stack, React, Node.js, Express, MongoDB, Portfolio Projects"
         />
-        <link rel="canonical" href="https://pardeep-shyoran.me/projects" />
+        <link rel="canonical" href={`${profileData.siteUrl}/projects`} />
         <link rel="alternate" type="text/markdown" href="/projects.md" title="Markdown version" />
       </Helmet>
       <StructuredData
@@ -166,7 +148,7 @@ const ProjectsPage = () => {
               role="group"
               aria-label="Filter projects by technology"
             >
-              {filterOptions.map(({ label, value }) => {
+              {FILTER_OPTIONS.map(({ label, value }) => {
                 const isActive = selectedFilter === value;
                 const count = filterCounts[value] || 0;
                 return (
@@ -191,11 +173,14 @@ const ProjectsPage = () => {
           className={styles.gallerySection}
           aria-label={`Projects list, showing ${visibleProjects.length} ${visibleProjects.length === 1 ? "project" : "projects"}`}
         >
+          <p className={styles.srOnly} aria-live="polite">
+            Showing {visibleProjects.length} of {projectsData.length} projects
+          </p>
           <div className={styles.galleryContainer} ref={containerRef}>
             {visibleProjects.length > 0 ? (
-              visibleProjects.map((project) => (
+              visibleProjects.map((project, index) => (
                 <div key={project.id} className={styles.cardItem}>
-                  <ProjectCard project={project} />
+                  <ProjectCard project={project} priority={index === 0} />
                 </div>
               ))
             ) : (

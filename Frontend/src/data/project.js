@@ -278,7 +278,7 @@ const projectsData = [
       }
     ],
     tags: ['React', 'Node.js', 'Express', 'MongoDB', 'face-api.js', 'WebRTC'],
-    demoUrl: 'https://moodswinger.vercel.app',
+    demoUrl: 'https://moodswinger.vercel.app/',
     repoUrl: 'https://github.com/Pardeep-Shyoran/Moody-Player',
     problem: 'Finding music that matches a listener’s immediate emotional state often requires tedious searching and manual playlist browsing.',
     approach: 'Leveraged client-side neural network models via face-api.js to process webcam video streams directly in the browser, ensuring user video frames remain private while automating mood-tailored music selection.',

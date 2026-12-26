@@ -4,18 +4,12 @@
 
 .section {
   position: relative;
-  width: min(100% - 3rem, 80rem);
+  width: min(100% - 3rem, var(--content-max-width));
   margin: 0 auto;
-  padding: 6.5rem 0 3.5rem 0;
+  padding: var(--section-spacing) 0 var(--section-spacing-sm) 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-@media (max-width: 640px) {
-  .section {
-    width: min(100% - 2rem, 80rem);
-  }
 }
 
 .header {
@@ -39,7 +33,10 @@
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--color-border);
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
 }
 
 .title {
@@ -65,17 +62,18 @@
    Grid & Layout (Natural Scrolling, Zero Stickiness)
    ========================================================================== */
 
-.grid,
-.projectsGrid {
+.grid {
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
   width: 100%;
   align-items: stretch;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.cardItem,
-.project-card-stack {
+.cardItem {
   width: 100%;
   position: relative;
 }
@@ -95,7 +93,7 @@
    Responsive Adaptations
    ========================================================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .section {
     padding: 4.5rem 0 2.5rem 0;
   }
@@ -104,8 +102,7 @@
     margin-bottom: 2.5rem;
   }
 
-  .grid,
-  .projectsGrid {
+  .grid {
     gap: 1.75rem;
   }
 
@@ -116,7 +113,7 @@
 
 @media (max-width: 640px) {
   .section {
-    width: min(100% - 2rem, 80rem);
+    width: min(100% - 2rem, var(--content-max-width));
   }
 }
 
@@ -130,24 +127,11 @@
     gap: 0.65rem;
   }
 
-  .grid,
-  .projectsGrid {
+  .grid {
     gap: 1.25rem;
   }
 
   .actionRow {
     margin-top: 2rem;
-  }
-}
-
-/* ==========================================================================
-   Reduced Motion
-   ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .cardItem,
-  .project-card-stack {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }

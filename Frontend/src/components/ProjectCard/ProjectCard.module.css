@@ -117,12 +117,20 @@
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  white-space: nowrap;
   color: var(--color-text-subtle);
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border-subtle);
   padding: 0.3rem 0.65rem;
   border-radius: var(--radius-xs);
   transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tagMore {
+  color: var(--color-text-muted);
+  background: transparent;
+  border-style: dashed;
 }
 
 .card:hover .tag {
@@ -147,12 +155,15 @@
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
+  min-height: 44px;
   padding: 0.65rem 1.35rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-body);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
   letter-spacing: -0.01em;
+  white-space: nowrap;
   text-decoration: none;
   background-color: var(--color-accent);
   color: var(--color-accent-contrast);
@@ -170,12 +181,19 @@
   transform: translateY(-1px);
 }
 
+.caseStudyBtn:active {
+  transform: translateY(0);
+}
+
 .caseStudyBtn:hover .btnArrowIcon {
   transform: translateX(3px);
 }
 
 .btnArrowIcon {
-  font-size: 0.75rem;
+  width: 1em;
+  height: 1em;
+  display: block;
+  flex-shrink: 0;
   transition: transform var(--transition-fast);
 }
 
@@ -184,12 +202,15 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.65rem 1.15rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-body);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+  line-height: 1.2;
   letter-spacing: -0.01em;
+  white-space: nowrap;
   text-decoration: none;
   background-color: transparent;
   color: var(--color-text-muted);
@@ -208,6 +229,10 @@
   transform: translateY(-1px);
 }
 
+.actionBtn:active {
+  transform: translateY(0);
+}
+
 .actionBtn:focus-visible,
 .caseStudyBtn:focus-visible {
   outline: var(--focus-ring);
@@ -215,8 +240,10 @@
 }
 
 .btnIcon {
-  font-size: 0.75rem;
-  display: inline-block;
+  width: 1em;
+  height: 1em;
+  display: block;
+  flex-shrink: 0;
   opacity: 0.85;
 }
 
@@ -248,7 +275,7 @@
 .imageContainer {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
   overflow: hidden;
   background-color: var(--color-surface-raised);
@@ -264,8 +291,8 @@
   transition: transform var(--transition-slow);
 }
 
-.card:hover .previewImage,
-.previewLink:hover .previewImage {
+.previewLink:hover .previewImage,
+.previewLink:focus-visible .previewImage {
   transform: scale(1.02);
 }
 
@@ -274,6 +301,7 @@
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -282,7 +310,6 @@
   pointer-events: none;
 }
 
-.card:hover .previewOverlay,
 .previewLink:hover .previewOverlay,
 .previewLink:focus-visible .previewOverlay {
   opacity: 1;
@@ -306,11 +333,14 @@
 }
 
 .badgeIcon {
-  font-size: 0.75rem;
+  width: 1em;
+  height: 1em;
+  display: block;
+  flex-shrink: 0;
 }
 
-.card:hover .previewBadge,
-.previewLink:hover .previewBadge {
+.previewLink:hover .previewBadge,
+.previewLink:focus-visible .previewBadge {
   transform: translateY(0);
 }
 
@@ -329,7 +359,10 @@
 }
 
 .fallbackIcon {
-  font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
+  display: block;
+  flex-shrink: 0;
   color: var(--color-accent);
   opacity: 0.75;
 }
