@@ -33,7 +33,7 @@ const profileData = {
     phone: "+91 97297 75889",
     phoneHref: "tel:+919729775889",
   },
-  resumeUrl: "https://drive.google.com/file/d/1MZEmMEvYlfCkLt4I3PyEYByxNI6X3QXw/view",
+  resumeUrl: "https://drive.google.com/file/d/1gEQfeTqSBZOMV4Lqn10kr7TvxqnifPXG/view?usp=sharing",
   avatarUrl: "https://ik.imagekit.io/00zfvrear/Images/cropped_circle_image.png",
   ogImageUrl:
     "https://ik.imagekit.io/00zfvrear/Images/man-in-long-shirt-white-pointing-side-with-both-index-fingers-3d-illustration-of-a-smart-businessman-pointing-png.webp?updatedAt=1760714540976",

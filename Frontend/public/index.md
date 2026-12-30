@@ -6,7 +6,7 @@ Full-stack software developer specializing in React frontends and Node.js, Expre
 
 - **Availability**: Available for Hire
 - **Location**: Haryana, India (Remote-Ready)
-- **Resume**: https://drive.google.com/file/d/1MZEmMEvYlfCkLt4I3PyEYByxNI6X3QXw/view
+- **Resume**: https://drive.google.com/file/d/1gEQfeTqSBZOMV4Lqn10kr7TvxqnifPXG/view?usp=sharing
 - **Email**: pardeepshyoran@outlook.com
 
 ## Featured Projects

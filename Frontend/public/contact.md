@@ -7,7 +7,7 @@ Available for: Full-Time Roles, Contract, Freelance & Sprints, Tech Advisory. Ty
 - **Email**: pardeepshyoran@outlook.com
 - **Phone / WhatsApp**: +91 97297 75889 (IST (UTC+5:30))
 - **Location**: Haryana, India (Remote-Ready)
-- **Resume**: https://drive.google.com/file/d/1MZEmMEvYlfCkLt4I3PyEYByxNI6X3QXw/view
+- **Resume**: https://drive.google.com/file/d/1gEQfeTqSBZOMV4Lqn10kr7TvxqnifPXG/view?usp=sharing
 
 ## Verified Profiles
 
